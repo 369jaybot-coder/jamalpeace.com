@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option B · Stage — Jamal Peace</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* OPTION B — STAGE
+     Dark, one screen, no scrolling on desktop. Showreel sits centre stage,
+     projects frame it on the left, right and bottom. Hover a project and it
+     flies from its spot into the stage. */
+  :root { --bg: #0e0e0e; --fg: #f2f2f2; --gap: 8px; }
+  body { overflow: hidden; }
+  @media (max-width: 760px) { body { overflow: auto; } }
+
+  .frame {
+    height: calc(100vh - 72px); padding: 0 var(--gap) var(--gap);
+    display: grid; gap: var(--gap);
+    grid-template-columns: 1fr 3.4fr 1fr;
+    grid-template-rows: 1fr 22vh;
+    grid-template-areas: "left stage right" "strip strip strip";
+  }
+  .col { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+  .col.left { grid-area: left; } .col.right { grid-area: right; }
+  .col .tile { flex: 1; min-height: 0; }
+  .strip { grid-area: strip; display: flex; gap: var(--gap); min-width: 0; }
+  .strip .tile { flex: 1; min-width: 0; }
+
+  .tile { position: relative; overflow: hidden; border-radius: 6px; background: #222; cursor: pointer; }
+  .tile video, .tile img { transition: opacity .3s, transform .5s; opacity: .75; }
+  .tile:hover video, .tile:hover img { opacity: 1; transform: scale(1.18); }
+  .tile.active { outline: 2px solid #fff; outline-offset: -2px; }
+  .tile.active video, .tile.active img { opacity: 1; }
+
+  .stage { grid-area: stage; position: relative; overflow: hidden; border-radius: 6px; background: #000; cursor: pointer; }
+  .stage .layer { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+  .stage .layer.on { opacity: 1; }
+  .stage .info { position: absolute; left: 24px; bottom: 20px; right: 24px; pointer-events: none; }
+  .stage .kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+  .stage h2 { font-size: clamp(24px, 3.2vw, 52px); font-weight: 800; letter-spacing: -.02em; line-height: 1.02; margin-top: 6px; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+  .stage p { font-size: 14px; opacity: .85; margin-top: 8px; max-width: 520px; line-height: 1.4; }
+  .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.6)); pointer-events: none; }
+  .stage .info { z-index: 2; }
+
+  /* the flying copy */
+  .flyer { position: fixed; z-index: 50; overflow: hidden; border-radius: 6px; pointer-events: none; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+  <header class="site-header" id="hdr"></header>
+
+  <main class="frame d-only" id="frame">
+    <div class="col left" id="left"></div>
+    <div class="stage" id="stage">
+      <div class="layer on" id="l0"></div>
+      <div class="layer" id="l1"></div>
+      <div class="info"><div class="kicker" id="st-kick">Showreel</div><h2 id="st-title">Jamal Peace</h2><p id="st-desc">2D + 3D motion design, editing and illustration.</p></div>
+    </div>
+    <div class="col right" id="right"></div>
+    <div class="strip" id="strip"></div>
+  </main>
+
+  <div class="m-only" id="mobile"></div>
+
+<script src="projects.js"></script>
+<script src="common.js"></script>
+<script>
+  buildHeader(document.getElementById("hdr"));
+  buildMobile(document.getElementById("mobile"));
+  buildSwitcher("v2-stage.html");
+
+  const stage = document.getElementById("stage");
+  document.getElementById("l0").innerHTML = mediaTag(SHOWREEL.media);
+  stage.dataset.href = SHOWREEL.vimeo;
+  const kick = document.getElementById("st-kick");
+  const show = makeStage(stage, document.getElementById("st-title"), document.getElementById("st-desc"));
+
+  // 3 on the left, 3 on the right, the rest along the bottom
+  const slots = { left: PROJECTS.slice(0, 3), right: PROJECTS.slice(3, 6), strip: PROJECTS.slice(6, 14) };
+  let flyer, activeTile, backTimer;
+
+  Object.entries(slots).forEach(([where, list]) => list.forEach(p => {
+    const a = document.createElement("a");
+    a.className = "tile";
+    a.href = linkFor(p);
+    a.innerHTML = mediaTag(p.media);
+    a.addEventListener("mouseenter", () => popIntoStage(a, p));
+    document.getElementById(where).appendChild(a);
+  }));
+
+  function popIntoStage(tile, p) {
+    clearTimeout(backTimer);
+    if (activeTile === tile) return;
+    activeTile?.classList.remove("active");
+    activeTile = tile; tile.classList.add("active");
+    if (flyer) flyer.remove();
+
+    const from = tile.getBoundingClientRect(), to = stage.getBoundingClientRect();
+    flyer = document.createElement("div");
+    flyer.className = "flyer";
+    flyer.innerHTML = mediaTag(p.media);
+    Object.assign(flyer.style, { left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px" });
+    document.body.appendChild(flyer);
+    const f = flyer;
+    const anim = f.animate([
+      { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, transformOrigin: "0 0", opacity: .9 },
+      { transform: "none", transformOrigin: "0 0", opacity: 1 }
+    ], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" });
+    anim.onfinish = () => { kick.textContent = p.client; show(p); setTimeout(() => f.remove(), 350); if (flyer === f) flyer = null; };
+  }
+
+  document.getElementById("frame").addEventListener("mouseleave", () => {
+    backTimer = setTimeout(() => {
+      activeTile?.classList.remove("active"); activeTile = null;
+      kick.textContent = "Showreel";
+      show({ ...SHOWREEL, title: "Jamal Peace", desc: "2D + 3D motion design, editing and illustration." });
+    }, 700);
+  });
+  stage.addEventListener("click", () => { if (stage.dataset.href && stage.dataset.href !== "#") location.href = stage.dataset.href; });
+</script>
+</body>
+</html>

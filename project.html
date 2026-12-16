@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — Jamal Peace</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="round2.css">
+<style>
+  /* PROJECT / CASE STUDY PAGE
+     Left: title, tags, credits, prev / next (sticks while you scroll).
+     Right: the film embedded from Vimeo, then a free mix of text, images, GIFs and extra videos.
+     Bottom: more work. */
+  .case { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 48px; padding: 18px 24px 40px; max-width: 1500px; margin: 0 auto; }
+  .side { position: sticky; top: 104px; align-self: start; }
+  .side .kicker { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .side h1 { font-size: clamp(34px, 3.4vw, 56px); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 10px 0 16px; }
+  .side .roles { position: static; opacity: 1; transform: none; display: flex; flex-wrap: wrap; gap: 5px; }
+  .side .roles span { background: var(--fg); color: var(--bg); font-size: 11px; padding: 5px 10px; }
+  .side .lede { font-size: 16px; line-height: 1.6; color: var(--muted); margin: 22px 0 0; }
+  .facts { margin: 26px 0 0; display: grid; gap: 12px; border-top: 1px solid var(--pill-line); padding-top: 18px; }
+  .facts dt { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { font-size: 14px; font-weight: 600; margin-top: 3px; line-height: 1.45; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; cursor: pointer; text-decoration: none;
+    font: 700 12px/1 "Helvetica Neue", Arial, sans-serif; border: 1px solid var(--pill-line); background: var(--pill); color: var(--fg);
+    opacity: .7; transition: opacity .2s, border-color .2s; }
+  .pill:hover, .pill.main { opacity: 1; border-color: var(--fg); }
+
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .player, .block-media { position: relative; border-radius: 10px; overflow: hidden; background: var(--tile); box-shadow: 3px 5px 12px var(--shadow); }
+  .player { aspect-ratio: 16 / 9; background: #000; }
+  .player iframe, .player video, .player img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+
+  /* blocks: text, images, gifs and extra videos, laid out two-up; "wide" ones take the full width */
+  .blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .blocks > * { grid-column: span 1; }
+  .blocks > .wide, .blocks > .text, .blocks > .video { grid-column: 1 / -1; }
+  .block-media { margin: 0; }
+  .block-media img, .block-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .block-media.half { aspect-ratio: 3 / 2; } .block-media.square { aspect-ratio: 1; } .block-media.tall { aspect-ratio: 4 / 5; } .block-media.wide { aspect-ratio: 16 / 9; }
+  .block-media.video { aspect-ratio: 16 / 9; background: #000; }
+  .block-media.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  figure figcaption, .cap { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+  .fig { display: flex; flex-direction: column; }
+  .text { padding: 26px 4px 8px; max-width: 760px; }
+  .text h2 { font-size: clamp(22px, 2vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 14px; }
+  .text p { font-size: 17px; line-height: 1.65; color: var(--muted); margin-top: 12px; }
+  .ph-box { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%;
+    font-size: 12px; font-weight: 700; color: var(--muted); border: 1px dashed var(--pill-line); border-radius: 10px; }
+
+  .more { padding: 30px 12px 100px; }
+  .more .section-head { padding: 0 12px; }
+  .more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .more-grid .tile { aspect-ratio: 16 / 9; }
+
+  .rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+  @media (max-width: 860px) {
+    .case { grid-template-columns: 1fr; gap: 22px; padding: 10px 12px 30px; }
+    .side { position: static; }
+    .blocks { grid-template-columns: 1fr; }
+    .more-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header" id="hdr"></header>
+  <div class="page">
+    <main class="case">
+      <aside class="side rise" id="side"></aside>
+      <section class="main" id="main"></section>
+    </main>
+    <section class="more" id="more"></section>
+  </div>
+
+<script src="projects.js"></script>
+<script src="common.js"></script>
+<script src="round2.js"></script>
+<script>
+  buildHeader2(document.getElementById("hdr"));
+
+  const id = new URLSearchParams(location.search).get("id");
+  const REEL = { ...SHOWREEL, id: "showreel", title: "Showreel", client: "Jamal Peace", vimeo: "", roles: ["2D", "3D", "Motion Design", "Editing", "Illustration"],
+    desc: "A mix of client and personal work.", blocks: [] };
+  const i = Math.max(0, PROJECTS.findIndex(p => p.id === id));
+  const p = id === "showreel" ? REEL : PROJECTS[i];
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+  document.title = `${p.title} — Jamal Peace`;
+
+  const vimeoId = (url) => ((url || "").match(/vimeo\.com\/(\d+)/) || [])[1];
+  const vimeoFrame = (url, auto) => `<iframe src="https://player.vimeo.com/video/${vimeoId(url)}?title=0&byline=0&portrait=0&dnt=1${auto ? "&autoplay=1" : ""}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---- left column ----
+  // a credit that is a web address shows as a link ("Read it here ↗")
+  const credit = (v) => /^https?:\/\//.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener" style="color:inherit">See it here ↗</a>` : esc(v);
+  const facts = Object.entries(p.credits || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${credit(v)}</dd></div>`).join("");
+  document.getElementById("side").innerHTML = `
+    <div class="kicker">${esc(p.client || "")}${p.year ? " · " + p.year : ""}</div>
+    <h1>${esc(p.title)}</h1>
+    <div class="roles">${(p.roles || []).map(r => `<span>${esc(r)}</span>`).join("")}</div>
+    <p class="lede">${esc(p.desc || "")}</p>
+    ${facts ? `<dl class="facts">${facts}</dl>` : ""}
+    <div class="pills">
+      <a class="pill" href="${linkFor(prev)}">← Prev</a>
+      <a class="pill" href="${linkFor(next)}">Next →</a>
+      <a class="pill main" href="index.html#all">✕ All work</a>
+    </div>`;
+
+  // ---- main column: the film, then the blocks ----
+  const player = vimeoId(p.vimeo) ? vimeoFrame(p.vimeo, false) : p.full ? `<video src="${p.full}" controls playsinline poster=""></video>` : p.media ? mediaTag(p.media) : `<div class="ph-box">Film goes here</div>`;
+  const block = (b) => {
+    if (b.text || b.h) return `<div class="text">${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${[].concat(b.text || []).map(t => `<p>${esc(t)}</p>`).join("")}</div>`;
+    if (b.vimeo) return `<figure class="fig video"><div class="block-media video">${vimeoFrame(b.vimeo)}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+    const shape = b.shape || "wide";
+    const inner = b.src ? mediaTag(b.src) : `<div class="ph-box">${esc(b.caption || "Image / GIF goes here")}</div>`;
+    return `<figure class="fig ${shape}"><div class="block-media ${shape}">${inner}</div>${b.src && b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+  };
+  // no blocks yet? show empty slots so you can see where images will go
+  const blocks = p.blocks || (SITE.showEmptySlots ? [{ shape: "wide" }, { shape: "square" }, { shape: "square" }] : []);
+  document.getElementById("main").innerHTML = `
+    <div class="player rise">${player}</div>
+    <div class="blocks">${blocks.map(block).join("")}</div>`;
+  document.querySelectorAll(".blocks > *").forEach((el, n) => { el.classList.add("rise"); el.style.animationDelay = `${.15 + n * .06}s`; });
+
+  // ---- more work ----
+  const others = [1, 2, 3, 4].map(k => PROJECTS[(i + k) % PROJECTS.length]);
+  const more = document.getElementById("more");
+  more.innerHTML = `<div class="section-head"><h3>More work</h3><span><a href="index.html#all" style="color:inherit">See all ${PROJECTS.length} →</a></span></div><div class="more-grid"></div>`;
+  const grid = more.querySelector(".more-grid");
+  others.forEach(o => grid.appendChild(tileEl(o)));
+  hoverDim(grid);
+</script>
+</body>
+</html>

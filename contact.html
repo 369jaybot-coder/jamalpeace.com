@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Jamal Peace</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="round2.css">
+<style>
+  /* B · Reel behind: showreel plays dimmed behind the centred text */
+  .contact { padding: 0 12px 90px; }
+  .panel { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 3px 5px 12px var(--shadow); background: #000;
+    min-height: calc(100vh - 110px); display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 40px 24px; color: #fff; animation: rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .panel > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; filter: blur(2px) saturate(1.2); transform: scale(1.05); }
+  .panel > *:not(video):not(.strip) { position: relative; }
+  .panel h1 { font-size: clamp(22px, 2.6vw, 40px); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
+  .panel p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.75); margin-top: 22px; }
+  .panel .wink { color: #fff; font-weight: 700; }
+  .panel .sticker { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .panel .sticker:hover, .panel .sticker.main { border-color: #fff; }
+  /* slow strip of work clips along the bottom of the panel */
+  .panel { padding-bottom: 150px; }
+  .strip { position: absolute; left: 0; right: 0; bottom: 22px; overflow: hidden; pointer-events: none;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .strip .track { display: flex; gap: 10px; width: max-content; animation: slide 108s linear infinite; }
+  .strip .t { width: 160px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #111; box-shadow: 3px 5px 12px rgba(0,0,0,.5); }
+  .strip .t video, .strip .t img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .links { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 38px; }
+  .links .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+  .sticker { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    font: 700 12px/1 "Helvetica Neue", Arial, sans-serif; border: 1px solid var(--pill-line); background: var(--pill); color: var(--fg);
+    opacity: .7; transition: opacity .2s, border-color .2s; }
+  .sticker:hover, .sticker.main { opacity: 1; border-color: var(--fg); }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+</style>
+</head>
+<body>
+  <header class="site-header" id="hdr"></header>
+  <div class="page">
+    <main class="contact">
+      <section class="panel">
+        <video src="media/showreel.mp4" autoplay muted loop playsinline></video>
+        <h1>London-bred, self-taught<br>creative soul working with 2D &amp; 3D animation,<br>graffiti and design for over 12 years.</h1>
+        <p>Based in London, working with brands, agencies and artists everywhere.<br>Motion, editing, filming, illustration and everything in between.</p>
+        <p class="wink">Tell me about your project...<br>If the job's right I might even work for free! 😉</p>
+        <div class="links" id="links"></div>
+        <div class="strip"><div class="track" id="track"></div></div>
+      </section>
+    </main>
+  </div>
+
+<script src="projects.js"></script>
+<script src="common.js"></script>
+<script src="round2.js"></script>
+<script>
+  buildHeader2(document.getElementById("hdr"));
+  buildSwitcher("contact.html");
+  document.getElementById("links").innerHTML = `
+    <div class="row"><a class="sticker" href="${SITE.instagram}" target="_blank" rel="noopener">Instagram ↗</a>
+    <a class="sticker" href="${SITE.vimeo}" target="_blank" rel="noopener">Vimeo ↗</a>
+    <a class="sticker" href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <a class="sticker main" href="mailto:${SITE.email}">✉ ${SITE.email}</a>`;
+  const items = PROJECTS.filter(p => p.media);
+  const one = items.map(p => `<div class="t">${mediaTag(p.media)}</div>`).join("");
+  document.getElementById("track").innerHTML = one + one;
+</script>
+</body>
+</html>

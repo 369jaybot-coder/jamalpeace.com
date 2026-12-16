@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamal Peace — 2D + 3D Motion Design, Editing, Illustration</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="round2.css">
+<style>
+  /* OPTION D — FRAME
+     B's layout, tidied: the showreel takes the middle 4 of 6 columns and
+     14 smaller wide tiles frame it (4 left, 4 right, 6 along the bottom).
+     Scroll down for every project in mixed shapes. */
+  .frame {
+    --g: 8px;
+    display: grid; gap: var(--g); padding: 0 12px;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: calc((100vw - 24px - 5 * var(--g)) / 6 * .5625);
+  }
+  .frame .stage { grid-column: 2 / 6; grid-row: 1 / 5; }
+  .frame .tile.hot { transform: scale(1.12); }
+</style>
+</head>
+<body>
+  <header class="site-header" id="hdr"></header>
+  <div class="page">
+    <main class="frame d-only" id="frame"><div class="stage" id="stage"></div></main>
+    <section class="all-work d-only" id="all"></section>
+    <div class="m-only" id="mobile"></div>
+  </div>
+
+<script src="projects.js"></script>
+<script src="common.js"></script>
+<script src="round2.js"></script>
+<script>
+  buildHeader2(document.getElementById("hdr"));
+  buildMobile(document.getElementById("mobile"));
+  buildSwitcher("index.html");
+
+  const frame = document.getElementById("frame");
+  // Click anything -> the page shuffles away and that project's own page opens.
+  const stageEl = document.getElementById("stage");
+  const go = (p, el) => (e) => { if (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); } leaveTo(linkFor(p), el); };
+  const show = setupStage(stageEl, frame, (cur) => go(cur, stageEl)());
+
+  // placement: 4 left, 4 right of the reel, 6 along the bottom.
+  // Featured projects first, then the rest to fill the frame.
+  const spots = [[1,1],[6,1],[1,2],[6,2],[1,3],[6,3],[1,4],[6,4],[1,5],[2,5],[3,5],[4,5],[5,5],[6,5]];
+  const around = [...FEATURED, ...PROJECTS.filter(p => !p.featured)].slice(0, spots.length);
+  around.forEach((p, i) => {
+    const t = tileEl(p);
+    t.style.gridColumn = spots[i][0]; t.style.gridRow = spots[i][1];
+    t.addEventListener("mouseenter", () => show(p));
+    t.addEventListener("click", e => go(p, t)(e));
+    frame.appendChild(t);
+  });
+  hoverDim(frame);
+  buildAllWork(document.getElementById("all"));
+  document.querySelectorAll("#all .tile").forEach((t, i) => t.addEventListener("click", e => go(PROJECTS[i], t)(e)));
+  // phone layout: reel first, then the projects in order
+  document.querySelectorAll("#mobile a").forEach((a, i) => a.addEventListener("click", e => go(i ? PROJECTS[i - 1] : { id: "showreel" }, a)(e)));
+</script>
+</body>
+</html>
