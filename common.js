@@ -6,7 +6,7 @@ function buildHeader(el) {
       <div><div class="name">${SITE.name}</div><div class="tag">${SITE.tagline}</div></div>
     </a>
     <nav class="site-nav">
-      ${[["Work","index.html"],["Art","art.html"],["Contact","contact.html"]].map(([n,h]) =>
+      ${[["Work","index.html"],["Art","art.html"],["Contact","contact.html"]].filter(([n]) => n !== "Art" || SITE.showArt !== false).map(([n,h]) =>
         `<a class="${location.pathname.endsWith(h) || (n==="Work" && /\/$|index\.html$|project\.html$/.test(location.pathname)) ? "on" : ""}" href="${h}">${n}</a>`).join("")}
     </nav>`;
 }

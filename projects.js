@@ -32,6 +32,9 @@ const SITE = {
   email: "jamalpeaceldn@gmail.com",
   // Project pages with no images yet show dashed empty slots. Set to false before going live.
   showEmptySlots: true,
+  // Art page: false = hidden from the menu, and art.html sends visitors to the homepage.
+  // You can still preview it at art.html?preview. Set to true once it has images.
+  showArt: false,
 };
 
 const SHOWREEL = {
