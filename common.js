@@ -48,3 +48,23 @@ function makeStage(stageEl, titleEl, clientEl) {
     stageEl.dataset.href = linkFor(item);
   };
 }
+
+// ---- Tab icon: the logo, cycling through the same colours as the header logo ----
+(function () {
+  const cols = ["#270961","#170f9e","#091bdf","#0e52cc","#1791a8","#15af6b","#0cbc2d","#37b90b","#7fab08","#b88c07","#d35e06","#e7331d","#dc1a6d","#c30aa3","#720982"];
+  let link = document.querySelector('link[rel="icon"]');
+  if (!link) { link = document.createElement("link"); link.rel = "icon"; document.head.appendChild(link); }
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+    const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`; };
+    const draw = () => {
+      const s = (Date.now() / 1000 % 15) / 15 * cols.length, i = Math.floor(s);
+      x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, 64, 64); x.drawImage(img, 0, 0, 64, 64);
+      x.globalCompositeOperation = "source-in"; x.fillStyle = mix(cols[i], cols[(i + 1) % cols.length], s - i); x.fillRect(0, 0, 64, 64);
+      link.type = "image/png"; link.href = c.toDataURL("image/png");
+    };
+    draw(); setInterval(draw, 250);
+  };
+  img.src = "media/logo-lines.png";
+})();
