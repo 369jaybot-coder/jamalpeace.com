@@ -121,7 +121,8 @@
     return `<figure class="fig ${shape}"><div class="block-media ${shape}">${inner}</div>${b.src && b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
   };
   // no blocks yet? show empty slots so you can see where images will go
-  const blocks = p.blocks || (SITE.showEmptySlots ? [{ shape: "wide" }, { shape: "square" }, { shape: "square" }] : []);
+  // only real content: a block with no image, film or text is left out
+  const blocks = (p.blocks || (SITE.showEmptySlots ? [{ shape: "wide" }, { shape: "square" }, { shape: "square" }] : [])).filter(b => SITE.showEmptySlots || b.src || b.vimeo || b.h || b.text);
   document.getElementById("main").innerHTML = `
     <div class="player rise">${player}</div>
     <div class="blocks">${blocks.map(block).join("")}</div>`;
