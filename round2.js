@@ -1,10 +1,10 @@
 // Shared behaviour for round 2 (D, E, F). Needs projects.js + common.js first.
 
-// ---- Theme (dark by default, remembers your choice) ----
-function getTheme() { try { return localStorage.getItem("jp-theme") || "dark"; } catch { return "dark"; } }
+// ---- Theme (white on every new visit; a switch to dark lasts until the tab is closed) ----
+function getTheme() { try { return sessionStorage.getItem("jp-theme") || "light"; } catch { return "light"; } }
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
-  try { localStorage.setItem("jp-theme", t); } catch {}
+  try { sessionStorage.setItem("jp-theme", t); } catch {}
   const b = document.getElementById("theme-btn");
   if (b) { b.textContent = t === "dark" ? "☀" : "☾"; b.title = t === "dark" ? "Switch to light" : "Switch to dark"; }
 }
