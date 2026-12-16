@@ -110,7 +110,9 @@
     </div>`;
 
   // ---- main column: the film, then the blocks ----
-  const player = vimeoId(p.vimeo) ? vimeoFrame(p.vimeo, false) : p.full ? `<video src="${p.full}" controls playsinline poster=""></video>` : p.media ? mediaTag(p.media) : `<div class="ph-box">Film goes here</div>`;
+  const ytId = (url) => ((url || "").match(/(?:youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/) || [])[1];
+  const ytFrame = (url) => `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(url)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+  const player = ytId(p.youtube) ? ytFrame(p.youtube) : vimeoId(p.vimeo) ? vimeoFrame(p.vimeo, false) : p.full ? `<video src="${p.full}" controls playsinline poster=""></video>` : p.media ? mediaTag(p.media) : `<div class="ph-box">Film goes here</div>`;
   const block = (b) => {
     if (b.text || b.h) return `<div class="text">${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${[].concat(b.text || []).map(t => `<p>${esc(t)}</p>`).join("")}</div>`;
     if (b.vimeo) return `<figure class="fig video"><div class="block-media video">${vimeoFrame(b.vimeo)}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;

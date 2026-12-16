@@ -40,7 +40,8 @@ const SHOWREEL = {
   media: "media/showreel.mp4",
   // Note: this reel is currently set to Private on Vimeo, so it won't embed until it's made public or unlisted.
   vimeo: "https://vimeo.com/827241291",
-  full: "media/showreel.mp4", // played with sound on the showreel page (the Vimeo reel is private)
+  youtube: "https://www.youtube.com/watch?v=20CjRLK3CdU", // full HD reel with sound on the showreel page
+  full: "media/showreel.mp4", // fallback if there's no YouTube link
 };
 
 const PROJECTS = [
