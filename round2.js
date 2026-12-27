@@ -90,7 +90,7 @@ function setupStage(stage, hoverArea, onClick) {
 
 // ---- "All work" grid under the landing screen ----
 function buildAllWork(el) {
-  el.innerHTML = `<div class="section-head"><h3>All work</h3><span>${PROJECTS.length} projects</span></div><div class="work-grid"></div>`;
+  el.innerHTML = `<div class="section-head"><h3>All work</h3><span>${PAGES.length} projects</span></div><div class="work-grid"></div>`;
   const grid = el.querySelector(".work-grid");
   PROJECTS.forEach(p => grid.appendChild(tileEl(p, p.shape)));
   hoverDim(grid);

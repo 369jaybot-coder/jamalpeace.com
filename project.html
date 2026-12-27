@@ -40,6 +40,9 @@
   .block-media { margin: 0; }
   .block-media img, .block-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .block-media.half { aspect-ratio: 3 / 2; } .block-media.square { aspect-ratio: 1; } .block-media.tall { aspect-ratio: 4 / 5; } .block-media.wide { aspect-ratio: 16 / 9; }
+  .blocks.gallery { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .block-media.phone { aspect-ratio: 9 / 16; }
+  .block-media.trim video { transform: scale(1.19); }   /* hides the white edge built into these clips */
   .block-media.video { aspect-ratio: 16 / 9; background: #000; }
   .block-media.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .player-cap { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: -14px; }
@@ -63,6 +66,7 @@
     .case { grid-template-columns: 1fr; gap: 22px; padding: 10px 12px 30px; }
     .side { position: static; }
     .blocks { grid-template-columns: 1fr; }
+    .blocks.gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
     .more-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
@@ -86,9 +90,10 @@
   const id = new URLSearchParams(location.search).get("id");
   const REEL = { ...SHOWREEL, id: "showreel", title: "Showreel", client: "Jamal Peace", vimeo: "", roles: ["2D", "3D", "Motion Design", "Editing", "Illustration"],
     desc: "A mix of client and personal work.", blocks: [] };
-  const i = Math.max(0, PROJECTS.findIndex(p => p.id === id));
-  const p = id === "showreel" ? REEL : PROJECTS[i];
-  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+  const asked = PROJECTS.find(p => p.id === id || (id === "depop-1" && p.id === "depop"));   // old Depop links still work
+  const i = Math.max(0, PAGES.findIndex(p => asked && p.id === (asked.partOf || asked.id)));
+  const p = id === "showreel" ? REEL : PAGES[i];
+  const prev = PAGES[(i - 1 + PAGES.length) % PAGES.length], next = PAGES[(i + 1) % PAGES.length];
   document.title = `${p.title} — Jamal Peace`;
 
   const vimeoId = (url) => ((url || "").match(/vimeo\.com\/(\d+)/) || [])[1];
@@ -98,7 +103,9 @@
   // ---- left column ----
   // a credit that is a web address shows as a link ("Read it here ↗")
   const credit = (v) => /^https?:\/\//.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener" style="color:inherit">See it here ↗</a>` : esc(v);
-  const facts = Object.entries(p.credits || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${credit(v)}</dd></div>`).join("");
+  const list = (a) => a && a.length ? a.join(", ") : null;
+  const details = { ...p.credits, "Software used": list(p.software), "Skills used": list(p.skills) };
+  const facts = Object.entries(details).filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${credit(v)}</dd></div>`).join("");
   document.getElementById("side").innerHTML = `
     <div class="kicker">${esc(p.client || "")}${p.year ? " · " + p.year : ""}</div>
     <h1>${esc(p.title)}</h1>
@@ -111,6 +118,11 @@
       <a class="pill main" href="index.html#all">✕ All work</a>
     </div>`;
 
+  // on small screens let the details scroll far enough to show the last lines
+  const sideEl = document.getElementById("side");
+  const fitSide = () => { sideEl.style.top = Math.min(104, innerHeight - sideEl.offsetHeight - 20) + "px"; };
+  fitSide(); addEventListener("resize", fitSide);
+
   // ---- main column: the film, then the blocks ----
   const ytId = (url) => ((url || "").match(/(?:youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/) || [])[1];
   const ytFrame = (url) => `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(url)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
@@ -119,6 +131,7 @@
     if (b.text || b.h) return `<div class="text">${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${[].concat(b.text || []).map(t => `<p>${esc(t)}</p>`).join("")}</div>`;
     if (ytId(b.youtube)) return `<figure class="fig video"><div class="block-media video">${ytFrame(b.youtube)}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
     if (b.vimeo) return `<figure class="fig video"><div class="block-media video">${vimeoFrame(b.vimeo)}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+    if (p.gallery) return `<figure class="fig"><div class="block-media phone${b.trim ? " trim" : ""}">${mediaTag(b.src)}</div></figure>`;
     const shape = b.shape || "wide";
     const inner = b.src ? mediaTag(b.src) : `<div class="ph-box">${esc(b.caption || "Image / GIF goes here")}</div>`;
     return `<figure class="fig ${shape}"><div class="block-media ${shape}">${inner}</div>${b.src && b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
@@ -127,15 +140,15 @@
   // only real content: a block with no image, film or text is left out
   const blocks = (p.blocks || (SITE.showEmptySlots ? [{ shape: "wide" }, { shape: "square" }, { shape: "square" }] : [])).filter(b => SITE.showEmptySlots || b.src || b.vimeo || b.youtube || b.h || b.text);
   document.getElementById("main").innerHTML = `
-    <div class="player rise">${player}</div>
+    ${p.gallery ? "" : `<div class="player rise">${player}</div>`}
     ${p.caption ? `<p class="player-cap rise">${esc(p.caption)}</p>` : ""}
-    <div class="blocks">${blocks.map(block).join("")}</div>`;
+    <div class="blocks${p.gallery ? " gallery" : ""}">${blocks.map(block).join("")}</div>`;
   document.querySelectorAll(".blocks > *").forEach((el, n) => { el.classList.add("rise"); el.style.animationDelay = `${.15 + n * .06}s`; });
 
   // ---- more work ----
-  const others = [1, 2, 3, 4].map(k => PROJECTS[(i + k) % PROJECTS.length]);
+  const others = [1, 2, 3, 4].map(k => PAGES[(i + k) % PAGES.length]);
   const more = document.getElementById("more");
-  more.innerHTML = `<div class="section-head"><h3>More work</h3><span><a href="index.html#all" style="color:inherit">See all ${PROJECTS.length} →</a></span></div><div class="more-grid"></div>`;
+  more.innerHTML = `<div class="section-head"><h3>More work</h3><span><a href="index.html#all" style="color:inherit">See all ${PAGES.length} →</a></span></div><div class="more-grid"></div>`;
   const grid = more.querySelector(".more-grid");
   others.forEach(o => grid.appendChild(tileEl(o)));
   hoverDim(grid);
