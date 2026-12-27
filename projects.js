@@ -41,7 +41,7 @@ const SITE = {
 const SHOWREEL = {
   title: "Showreel",
   client: "Client + personal work",
-  media: "media/showreel.mp4",
+  media: "media/showreel-loop.mp4", // homepage loop (Contact and "full" still use showreel.mp4)
   // Note: this reel is currently set to Private on Vimeo, so it won't embed until it's made public or unlisted.
   vimeo: "https://vimeo.com/827241291",
   youtube: "https://www.youtube.com/watch?v=20CjRLK3CdU", // full HD reel with sound on the showreel page
