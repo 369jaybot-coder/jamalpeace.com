@@ -42,6 +42,7 @@
   .block-media.half { aspect-ratio: 3 / 2; } .block-media.square { aspect-ratio: 1; } .block-media.tall { aspect-ratio: 4 / 5; } .block-media.wide { aspect-ratio: 16 / 9; }
   .block-media.video { aspect-ratio: 16 / 9; background: #000; }
   .block-media.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player-cap { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: -14px; }
   figure figcaption, .cap { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 8px; }
   .fig { display: flex; flex-direction: column; }
   .text { padding: 26px 4px 8px; max-width: 760px; }
@@ -116,6 +117,7 @@
   const player = ytId(p.youtube) ? ytFrame(p.youtube) : vimeoId(p.vimeo) ? vimeoFrame(p.vimeo, false) : p.full ? `<video src="${p.full}" controls playsinline poster=""></video>` : p.media ? mediaTag(p.media) : `<div class="ph-box">Film goes here</div>`;
   const block = (b) => {
     if (b.text || b.h) return `<div class="text">${b.h ? `<h2>${esc(b.h)}</h2>` : ""}${[].concat(b.text || []).map(t => `<p>${esc(t)}</p>`).join("")}</div>`;
+    if (ytId(b.youtube)) return `<figure class="fig video"><div class="block-media video">${ytFrame(b.youtube)}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
     if (b.vimeo) return `<figure class="fig video"><div class="block-media video">${vimeoFrame(b.vimeo)}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
     const shape = b.shape || "wide";
     const inner = b.src ? mediaTag(b.src) : `<div class="ph-box">${esc(b.caption || "Image / GIF goes here")}</div>`;
@@ -123,9 +125,10 @@
   };
   // no blocks yet? show empty slots so you can see where images will go
   // only real content: a block with no image, film or text is left out
-  const blocks = (p.blocks || (SITE.showEmptySlots ? [{ shape: "wide" }, { shape: "square" }, { shape: "square" }] : [])).filter(b => SITE.showEmptySlots || b.src || b.vimeo || b.h || b.text);
+  const blocks = (p.blocks || (SITE.showEmptySlots ? [{ shape: "wide" }, { shape: "square" }, { shape: "square" }] : [])).filter(b => SITE.showEmptySlots || b.src || b.vimeo || b.youtube || b.h || b.text);
   document.getElementById("main").innerHTML = `
     <div class="player rise">${player}</div>
+    ${p.caption ? `<p class="player-cap rise">${esc(p.caption)}</p>` : ""}
     <div class="blocks">${blocks.map(block).join("")}</div>`;
   document.querySelectorAll(".blocks > *").forEach((el, n) => { el.classList.add("rise"); el.style.animationDelay = `${.15 + n * .06}s`; });
 

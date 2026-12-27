@@ -16,7 +16,8 @@
 //     { h: "A heading", text: ["Paragraph one", "Paragraph two"] },
 //     { src: "media/case/xyz/photo.jpg", shape: "wide" | "square" | "tall", caption: "..." },
 //     { src: "media/case/xyz/loop.gif", shape: "square" },      <- GIFs and .mp4 loops work too
-//     { vimeo: "https://vimeo.com/123", caption: "Another film" },
+//     { vimeo: "https://vimeo.com/123", caption: "Another film" },   (or youtube: "https://www.youtube.com/watch?v=...")
+//   youtube: "..." on the project itself makes a YouTube film the main one; caption: "..." goes under it
 //   ],
 // "square" and "tall" items sit two side by side; "wide", text and videos take the full width.
 // roles: what YOU did on the job. Shown as tags when you hover a tile.
@@ -48,6 +49,17 @@ const SHOWREEL = {
 };
 
 const PROJECTS = [
+  { id: "bt-business", featured: true, roles: ["Illustration", "Animation", "Motion Graphics", "UI Animation", "Figma"], title: "BT Business Figma Animations", client: "BT Business", year: "2025", shape: "wide",
+    media: "media/bt-business.mp4", youtube: "https://www.youtube.com/watch?v=pa9T8y0iSEk",
+    caption: "Analyse Charges: breaking a bill down into clear charts and reports.",
+    desc: "\"How to\" films showing BT Business customers how to manage their billing online. I created the illustrations, then took design and website elements from the Figma files and animated them together into clear, step-by-step videos. Everything was made using Adobe, with no AI involved.",
+    credits: {"Client": "BT Business", "Role": "Illustration and animation", "Tools": "Adobe, with design files from Figma"},
+    blocks: [
+      { h: "More from the series", text: ["Every film shares the same line-drawn world and BT colours, and moves between illustration and the real website so customers can follow each step on screen."] },
+      { youtube: "https://www.youtube.com/watch?v=trdOVvXJT-I", caption: "Direct Debit: choosing accounts and setting up a payment." },
+      { youtube: "https://www.youtube.com/watch?v=V8c96FofEVI", caption: "Change Address: updating the billing address on an account." },
+      { youtube: "https://www.youtube.com/watch?v=Eo2qCqF2bL0", caption: "Go Paper Free: switching from paper bills to online." },
+    ] },
   { id: "fred-perry", featured: true, roles: ["Editing", "Motion Graphics"], title: "Fred Perry — End of Year", client: "Fred Perry", shape: "square",
     media: "media/fred-perry.mp4", vimeo: "https://vimeo.com/827133912",
     desc: "Fred Perry's 2022 end-of-year film, rounding up the brand's biggest moments in one music-led edit. Part of a yearly series I've cut since 2020 (2021 and 2020 films on my Vimeo).",
@@ -121,9 +133,6 @@ const PROJECTS = [
       { src: "media/case/graff-mates/graff-mates-7.mp4", shape: "tall" },
       { src: "media/case/graff-mates/graff-mates-8.mp4", shape: "tall" },
     ] },
-  { id: "bt", featured: true, roles: ["Animation", "Illustration"], title: "BT — Billing Explainer", client: "BT", shape: "wide",
-    media: "media/bt.mp4", vimeo: "",
-    desc: "A clear, friendly explainer helping customers understand the charges on their bill." },
   { id: "bbc-copyright", roles: ["Pre-Production", "Prop Making", "Set Design", "Illustration", "Filming", "Editing", "Compositing"], title: "BBC Copyright Series", client: "BBC", shape: "wide",
     media: "media/bbc-copyright.mp4", vimeo: "https://vimeo.com/128239204",
     desc: "A BBC series explaining copyright. I storyboarded and made the style frames, built the props and set, drew the illustrations, then filmed, edited and composited it.",
