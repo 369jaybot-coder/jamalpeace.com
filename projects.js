@@ -85,8 +85,8 @@ const PROJECTS = [
   { id: "wiley", featured: true, roles: ["Creative Direction", "Editing", "Motion Graphics"], title: "Wiley — Autobiography Series", client: "Penguin Books", shape: "wide",
     media: "media/wiley.mp4", vimeo: "https://vimeo.com/383335551",
     desc: "Four films to launch the autobiography of grime pioneer Wiley with Penguin Books. I led the creative, edit and motion graphics across three short episodes, building up to the short film THIS IS ESKIBOY, which premiered on GRM Daily.",
-    software: ["Adobe Premiere Pro", "Adobe After Effects"],
-    skills: ["Creative Direction", "Editing", "Motion Graphics", "Storytelling"],
+    software: ["Adobe Premiere Pro", "Adobe After Effects", "Adobe Photoshop", "Cinema 4D"],
+    skills: ["Creative Direction", "Drone Filming", "Editing", "Motion Graphics", "Storytelling"],
     year: "2017–2020",
     credits: {"Client": "Penguin Books", "Produced": "Josh Virasami", "Premiere": "GRM Daily"},
     blocks: [
@@ -103,7 +103,7 @@ const PROJECTS = [
     media: "media/ar-print.mp4", vimeo: "https://vimeo.com/382777098",
     desc: "My first ever print, and it moves. Point your phone at it and the artwork comes alive in augmented reality. I designed, modelled and animated it, then gave away 12 of the 30 prints in a social media competition I ran myself.",
     software: ["Cinema 4D", "Adobe After Effects", "Adobe Photoshop"],
-    skills: ["Creative Direction", "3D Design", "Animation", "Compositing", "Augmented Reality Design", "Social Media Campaign"],
+    skills: ["Creative Direction", "3D Design", "Animation", "Compositing", "Augmented Reality Design", "Printing", "Social Media Campaign"],
     year: "2020",
     credits: { "Client": "Yours Truly", "Produced": "My Wallet", "Breakdown video": "https://www.instagram.com/jamal_peace/" },
     blocks: [
@@ -140,7 +140,7 @@ const PROJECTS = [
     media: "media/graff-mates.mp4", vimeo: "",
     desc: "My friends paint it, I build a world around it. I took their stop-motion graffiti, composited it frame by frame, then created a 3D environment to show off their work, with some cool animation around it. I produced, directed and animated the whole project.",
     software: ["Cinema 4D", "Adobe After Effects", "Adobe Photoshop"],
-    skills: ["Producing", "Directing", "Frame-by-Frame Compositing", "3D Design", "3D Animation"],
+    skills: ["Producing", "Directing", "Filming", "Photography", "Stop Motion", "Compositing", "3D Design", "3D Animation"],
     credits: {"Graffiti writers": "Crept, Tizer, Tek13, Jam, 2rise, Debug, Jets"},
     blocks: [
       { src: "media/case/graff-mates/graff-mates-1.mp4", shape: "tall" },
@@ -316,7 +316,7 @@ const PROJECTS = [
   { id: "stussy", roles: ["Motion Graphics", "Editing", "Compositing"], title: "Stüssy — Beat Down In London Town", client: "Stüssy UK", shape: "wide",
     media: "media/stussy.mp4", vimeo: "https://vimeo.com/24952772",
     desc: "I didn't just make the film, I helped paint the wall. With OneTrickPony and Stüssy UK, we covered 50 by 4 metres in Stüssy logos to launch their Fergadelic T-shirt range.",
-    software: ["Adobe Premiere Pro", "Adobe After Effects"],
+    software: ["Adobe Premiere Pro", "Adobe After Effects", "Cinema 4D"],
     skills: ["Mural Painting", "Graffiti", "Editing", "Motion Graphics", "Compositing"],
     credits: {"Client": "Stüssy UK", "Produced": "Andy Freshney"} },
   { id: "watermelon", roles: ["All of the things"], title: "JP Watermelon", client: "Personal", shape: "wide",
